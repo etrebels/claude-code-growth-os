@@ -44,10 +44,10 @@ not count:
     mcp__mail__trash_message         blocked
     mcp__db__validate_payload        allowed  (payload is not pay)
 
-A whole word that names money moving, a message going out or a record being
-destroyed for good is blocked even when no fragment above catches it: see
-IRREVERSIBLE_WORDS. Merge and push are deliberately absent: a revert undoes
-them.
+A whole word that names money moving, a message going out, an invitation or a
+record being destroyed for good is blocked even when no fragment above
+catches it: see IRREVERSIBLE_WORDS. A git merge or push is deliberately left
+open: a revert undoes it.
 """
 import json
 import os

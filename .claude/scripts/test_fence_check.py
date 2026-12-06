@@ -57,7 +57,7 @@ ALLOWED = (
     # words that only contain a blocked word
     "validate_payload", "query_postgres", "display_settings", "update_record",
     "form_input", "execute_query", "create_event", "tabs_close", "navigate",
-    # merge and push are left open on purpose: a revert undoes them
+    # a git merge or push is left open on purpose: a revert undoes it
     "merge_pull_request", "push_files", "mergeBranch",
 )
 
