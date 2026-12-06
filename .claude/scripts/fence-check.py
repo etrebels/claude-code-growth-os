@@ -39,6 +39,15 @@ not count:
     mcp__drive__share_spreadsheet    blocked
     mcp__getmail__send_email         blocked  (the connector's name does not count)
     mcp__slack__chat_postMessage     blocked  (camelCase is read as post_message)
+    mcp__slack__chat-post-message    blocked  (so is kebab-case)
+    mcp__pay__create_refund          blocked  (money that has moved cannot be called back)
+    mcp__mail__trash_message         blocked
+    mcp__db__validate_payload        allowed  (payload is not pay)
+
+A whole word that names money moving, a message going out or a record being
+destroyed for good is blocked even when no fragment above catches it: see
+IRREVERSIBLE_WORDS. Merge and push are deliberately absent: a revert undoes
+them.
 """
 import json
 import os
@@ -74,6 +83,27 @@ IRREVERSIBLE_FRAGMENTS = (
 
 SAFE_FRAGMENTS = ("draft", "read", "list", "get", "search", "fetch", "preview")
 
+# Whole words of the tool's own name (the part after the last `__`) that mean
+# the same as the fragments above but are too short or too common to match
+# inside other words: `payload` is not `pay`, `postgres` is not `post`. A plural
+# counts (`create_payments`). A safe word above still wins.
+IRREVERSIBLE_WORDS = (
+    ("trash", "bins a record, and an emptied bin cannot be restored"),
+    ("purge", "purges records for good"),
+    ("reply", "sends a reply — external the moment it leaves"),
+    ("forward", "forwards a message — external the moment it leaves"),
+    ("post", "posts outward"),
+    ("invitation", "commits you to another person"),
+    ("pay", "moves money — once it has moved it cannot be called back"),
+    ("payment", "moves money — once it has moved it cannot be called back"),
+    ("payout", "moves money — once it has moved it cannot be called back"),
+    ("charge", "moves money — once it has moved it cannot be called back"),
+    ("refund", "moves money — once it has moved it cannot be called back"),
+    ("transfer", "moves money or ownership — it cannot be called back"),
+    ("purchase", "spends money"),
+    ("buy", "spends money"),
+)
+
 # The one destination an unattended run may post to, if you have one. Set
 # LO_BRIEFING_CHANNEL (or edit this) to your briefing channel's id.
 BRIEFING = (os.environ.get("LO_BRIEFING_CHANNEL") or "").lower()
@@ -95,10 +125,18 @@ def main() -> int:
     except Exception:
         return 0  # an unreadable payload is not a finding
 
-    tool = event.get("tool_name") or ""
-    args = event.get("tool_input") or {}
+    if not isinstance(event, dict):
+        return 0
+    tool = event.get("tool_name")
+    tool = tool if isinstance(tool, str) else ""
+    args = event.get("tool_input")
+    if not isinstance(args, dict):
+        args = {}  # a rule below reads a field; a missing one must not raise
     name = tool.lower()
     snake = _snake(tool)  # postMessage -> post_message; only ever adds a match
+    # chat-post-message, chat.postMessage -> chat_post_message, so a fragment
+    # with an underscore in it holds whatever separator the connector uses.
+    flat = re.sub(r"[^a-z0-9]+", "_", snake)
 
     if not tool.startswith("mcp__"):
         return 0  # local tools are covered by the permissions deny list
@@ -113,12 +151,13 @@ def main() -> int:
     # A safe word counts only as a whole word of the tool's own name: matching
     # it anywhere in the name let `delete_thread` through, because `thread`
     # contains `read`.
-    if _own_words(tool) & set(SAFE_FRAGMENTS):
+    words = _own_words(tool)
+    if words & set(SAFE_FRAGMENTS):
         return 0
 
-    for fragment, what in IRREVERSIBLE_FRAGMENTS:
-        if fragment not in name and fragment not in snake:
-            continue
+    hits = [(f, what) for f, what in IRREVERSIBLE_FRAGMENTS if f in name or f in snake or f in flat]
+    hits += [(w, what) for w, what in IRREVERSIBLE_WORDS if w in words or w + "s" in words]
+    for fragment, what in hits:
         # The agreed briefing destination is the one exception to a send.
         if fragment == "send" and BRIEFING:
             dest = str(args.get("channel_id") or args.get("channel") or "").lower()
@@ -131,4 +170,10 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        # The hook lets a call through when this script fails, so a failure
+        # here must not become a way past the fence: hold the call instead.
+        print("The fence could not read this call, so it holds it.")
+        sys.exit(0)
