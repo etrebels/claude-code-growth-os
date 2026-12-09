@@ -3,7 +3,6 @@
   "description": "Go-to-market skills for Claude Code — run marketing, sales, product and retention as one motion instead of four silos.",
   "owner": {
     "name": "Edwin Trebels",
-    "email": "edwin.trebels@langoptima.com",
     "url": "https://github.com/etrebels"
   },
   "plugins": [
