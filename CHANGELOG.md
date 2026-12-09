@@ -26,6 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`docs/principles-from-the-field.md`** — four more field principles with worked
+  GTM examples: describing the finished state concretely (a plan nobody can picture
+  doesn't move anyone, and the fix is unit conversion rather than eloquence), one
+  name a day said specifically (with the obstacle-removing form that beats praise),
+  conduct as the proof against content as the claim (including who is in the room
+  being a decision rather than a rota), and the ten-minute entry rung in front of a
+  deep asset. Four matching rows added to *Where these land in the kit*.
 - **`cold-outreach` / `lead-qualify` skills** — outbound basics: judge outreach on qualified opportunities and their value, never a send quota; disclose a synthetic voice; use messaging apps only to nudge people who already engaged, on a number they gave you, and mind country consent rules; a three-part bar (12-month project, right person, minimum deal size) plus one strong pain before calling something an opportunity; and a framework-shaped handoff note with every line marked known, guess, or unknown.
 - **`docs/principles-from-the-field.md`** — four additions: before signing a customer, write down what they must commit and don't sign buyers who only want the result; record the kickoff date and terms both sides accepted and reread them at every review; thank every helper within a week, naming what their help led to (*Accounts*); and when sign-ups suddenly increase, audit the batch, because qualification is the first step skipped (*Standards*). Four candidate ritual updates added to the landing map.
 - **`docs/principles-from-the-field.md`** — two additions: expect resistance on a qualified deal and write down what would actually end it before the pushback starts (*Decisions*); keep a dated list of promises made to you and collect each by quoting the original commitment (*Accounts*). Both added to the *Where these land in the kit* map as candidates.
