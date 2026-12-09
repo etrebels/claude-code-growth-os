@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   being a decision rather than a rota), and the ten-minute entry rung in front of a
   deep asset. Four matching rows added to *Where these land in the kit*.
 - **`cold-outreach` / `lead-qualify` skills** — outbound basics: judge outreach on qualified opportunities and their value, never a send quota; disclose a synthetic voice; use messaging apps only to nudge people who already engaged, on a number they gave you, and mind country consent rules; a three-part bar (12-month project, right person, minimum deal size) plus one strong pain before calling something an opportunity; and a framework-shaped handoff note with every line marked known, guess, or unknown.
+- **`docs/principles-from-the-field.md`** — four additions: before signing a customer, write down what they must commit and don't sign buyers who only want the result; record the kickoff date and terms both sides accepted and reread them at every review; thank every helper within a week, naming what their help led to (*Accounts*); and when sign-ups suddenly increase, audit the batch, because qualification is the first step skipped (*Standards*). Four candidate ritual updates added to the landing map.
+- **`docs/principles-from-the-field.md`** — two additions: expect resistance on a qualified deal and write down what would actually end it before the pushback starts (*Decisions*); keep a dated list of promises made to you and collect each by quoting the original commitment (*Accounts*). Both added to the *Where these land in the kit* map as candidates.
 - **`docs/principles-from-the-field.md`** — four additions: before answering someone who disagrees, say why their view is reasonable; compare your numbers with your own plan and last quarter, never a competitor's announcements; when a competitor or teammate wins, congratulate them and write down what they did; and read the buyer's own documents rather than the account summary, answering objections by quoting them. Four candidate ritual updates added to the landing map.
 - **`docs/principles-from-the-field.md`** — four additions: plan for each tool the motion runs on being down for three days, then stop preparing; ask for commitments the other side could genuinely refuse; after someone lets you down, add the one missing check and keep extending trust; and keep exact definitions of your core terms, because drift arrives as an edited definition. Four candidate ritual updates added to the landing map.
 - **`docs/principles-from-the-field.md`**: new *Messaging* section (open with the
@@ -119,6 +121,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   day-one-versus-today risk estimate, checking what's outstanding before coaching a
   technique, briefing the whole traveling group, and the cold-answer test built from
   the last ten calls.
+
+- **`docs/principles-from-the-field.md`** — five further field principles with worked
+  GTM examples: run a discipline **fully for a fixed window** before you kill it (a
+  half-run practice tests the penalty, not the value, so below full compliance no
+  verdict is admissible); the **prose write-up test** (if it can't be written as
+  continuous prose under a thousand words it isn't understood yet — bullets hide gaps,
+  paragraphs can't); **ask before you improvise**, plus a sanction line on every new
+  initiative (an initiative that was never approved doesn't become approved by
+  working); **some things outrank what's on your calendar**, so name the short
+  list that beats a scheduled commitment before you're in the moment (slack lowers the
+  cost of acting on it, but it is not the principle — "I had no room" is the most
+  respectable excuse there is); and **containment assumptions
+  written as conditions** — the barriers you rely on *not* to fail, each with the
+  condition that would break it, as the second half of the chokepoint register. Each
+  mapped to its candidate landing spot in *Where these land in the kit*.
 
 - **`docs/principles-from-the-field.md`** — five more field principles with worked
   GTM examples: the wait-state your-side checklist (a deal "waiting on them" still
