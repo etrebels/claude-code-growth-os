@@ -14,6 +14,7 @@ From the won deal (point me at the row in `ops/pipeline.md`, or paste the deal c
 3. **Identify the power user / champion.** Name who will actually use it and who sponsors it internally. A single-threaded account is a churn risk before it's even live — if there's only one name, that's the first gap to close.
 4. **Write the first adoption milestone.** One concrete, dated outcome that proves value is landing (the first workflow live, the first cross-system answer, the first report shipped). Vague onboarding has no finish line.
 5. **Open the row.** Create the account in `ops/customers.md` at stage **Onboarding**, with the value hypothesis, the ARR, the first adoption signal to watch, the renewal date, an owner, and the next step. Offer to log the handoff in `ops/daily-log.md`.
+6. **Make the first days easy for the customer.** One named person to contact, by a route you have tested; a short note of what happens in the first two weeks and what you need from them; nothing asked twice that they already told sales. After two weeks, ask what would make it easier.
 
 Don't invent commitments the deal didn't contain. Bring your own onboarding playbook; this carries the deal's context across the seam so nothing drops.
 
